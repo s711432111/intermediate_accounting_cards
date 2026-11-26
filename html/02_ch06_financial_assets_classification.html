@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>02_ch06_financial_assets_classification - IFRS 9 金融資產三分類決策樹</title>
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #dcd7ce;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Songti TC", "Noto Serif TC", serif;
+      color: #1c2d42;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .a4-page {
+      width: 794px;
+      height: 1123px;
+      background: #fdfbf7; /* 溫潤新聞紙暖米色 */
+      padding: 38px 42px;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(28, 45, 66, 0.12);
+      border: 1px solid #dcd7ce;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* 頂部徽章列 */
+    .top-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .badge-primary {
+      background: #fbf5f5;
+      color: #8b1e1e; /* 典雅酒紅 */
+      border: 1px solid #eecaca;
+    }
+    .badge-sub {
+      background: #f3efe6;
+      color: #735a3a; /* 典雅暖古銅金 */
+      border: 1px solid #dfd7c8;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1c2d42;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+      margin-bottom: 11px;
+    }
+
+    /* 核心觀念橫幅 */
+    .concept-card {
+      background: #f7f3ec;
+      border: 1px solid #e8e2d5;
+      border-left: 4px solid #8b1e1e;
+      border-radius: 6px;
+      padding: 9px 13px;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #2c3a4a;
+      line-height: 1.5;
+    }
+    .concept-card strong { color: #8b1e1e; }
+
+    /* 決策樹流程管線 (Pipeline Flow) */
+    .pipeline-wrapper {
+      margin-bottom: 13px;
+    }
+    .pipeline-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #735a3a;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1.7fr;
+      gap: 7px;
+    }
+    .decision-node {
+      background: #ffffff;
+      border: 1px solid #e2ddd3;
+      border-radius: 6px;
+      padding: 7px 8px;
+    }
+    .decision-node.highlight {
+      border: 1.5px solid #8b1e1e;
+      background: #fcf6f6;
+    }
+    .node-tag {
+      font-size: 9px;
+      font-weight: 700;
+      color: #887e70;
+      margin-bottom: 2px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .decision-node.highlight .node-tag { color: #8b1e1e; }
+    .node-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1c2d42;
+      margin-bottom: 3px;
+    }
+    .node-desc {
+      font-size: 9.5px;
+      color: #635b50;
+      line-height: 1.3;
+    }
+
+    /* 雙欄主內容區 */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 13px;
+      margin-bottom: 12px;
+    }
+    .modern-card {
+      background: #ffffff;
+      border: 1px solid #e2ddd3;
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1c2d42;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card-label .tag {
+      font-size: 9.5px;
+      padding: 2px 6px;
+      background: #f5f0e6;
+      color: #735a3a;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* 比較表格 (CSS 清爽版) */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      margin-bottom: 8px;
+    }
+    .compare-table th {
+      background: #f5f0e6;
+      color: #1c2d42;
+      padding: 5px 6px;
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 1.5px solid #ded6c7;
+    }
+    .compare-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #eee9e0;
+      color: #3b352d;
+    }
+    .tag-ac { color: #1c2d42; font-weight: bold; }
+    .tag-fvoci { color: #735a3a; font-weight: bold; }
+    .tag-fvpl { color: #8b1e1e; font-weight: bold; }
+
+    .formula-banner {
+      background: #faf8f4;
+      border: 1px solid #ebe5da;
+      border-radius: 6px;
+      padding: 6px 4px;
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+
+    /* 分錄卡片 */
+    .entry-card {
+      background: #faf8f4;
+      border: 1px solid #ebe5da;
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+    }
+    .entry-header {
+      font-size: 10px;
+      font-weight: 700;
+      color: #1c2d42;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .entry-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5px 0;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    }
+    .entry-cr { padding-left: 18px; color: #555047; }
+    .entry-dr { font-weight: 700; color: #1c2d42; }
+    .val-dr { font-weight: 700; color: #8b1e1e; }
+    .val-cr { font-weight: 600; color: #1c2d42; }
+
+    /* 底部補充區域 */
+    .supplement-container {
+      background: #f5f0e7;
+      border: 1px solid #ded6c7;
+      border-top: 2.5px solid #735a3a;
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .supplement-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #735a3a;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .supplement-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      font-size: 10px;
+      line-height: 1.5;
+      color: #3b352d;
+    }
+    .supplement-columns strong { color: #8b1e1e; }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 9.5px;
+      color: #8c8273;
+      border-top: 1px solid #e8e2d5;
+      padding-top: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="a4-page">
+    <div>
+      <!-- Meta & Badge -->
+      <div class="top-badge-row">
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-primary">IFRS 9 金融工具</span>
+          <span class="badge badge-sub">中級會計學 第 6 章</span>
+        </div>
+        <span class="badge badge-sub">CARD 02</span>
+      </div>
+
+      <h1 class="header-title">金融資產三分類決策樹：AC、FVOCI、FVPL</h1>
+
+      <!-- 核心理念橫幅 -->
+      <div class="concept-card">
+        <svg width="18" height="18" fill="none" stroke="#8b1e1e" viewBox="0 0 24 24" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4M12 8h.01"></path>
+        </svg>
+        <div>
+          <strong>【分類雙軌核心】</strong> 捨棄管理階層主觀意圖，債務工具按<strong>「合約現金流特徵 (SPPI)」＋「企業經營模式」</strong>客觀雙重測試；股票投資原則上強制列為 <strong>FVPL</strong>（非交易目的得指定 FVOCI）。
+        </div>
+      </div>
+
+      <!-- 決策樹管線流 -->
+      <div class="pipeline-wrapper">
+        <div class="pipeline-title">
+          <span>債務工具分類雙重測試路徑 (Dual-Test Decision Tree)</span>
+          <span style="font-size: 9.5px; color:#887e70; text-transform:none;">先測現金流，再看經營模式</span>
+        </div>
+        <div class="decision-grid">
+          <!-- 步驟 1 -->
+          <div class="decision-node">
+            <div class="node-tag">GATE 01</div>
+            <div class="node-title">SPPI 測試</div>
+            <div class="node-desc">
+              現金流是否純為<strong>本金及利息 (SPPI)</strong>？<br>
+              <span style="color:#8b1e1e;">• 否 $\rightarrow$ 強制 FVPL</span><br>
+              • 是 $\rightarrow$ 進入 Gate 02
+            </div>
+          </div>
+          <!-- 步驟 2 -->
+          <div class="decision-node">
+            <div class="node-tag">GATE 02</div>
+            <div class="node-title">經營模式評估</div>
+            <div class="node-desc">
+              1. 僅收取合約現金流 $\rightarrow$ <strong>AC</strong><br>
+              2. 兼具收取與出售 $\rightarrow$ <strong>FVOCI</strong><br>
+              3. 短期交易或其它 $\rightarrow$ <strong>FVPL</strong>
+            </div>
+          </div>
+          <!-- 步驟 3 -->
+          <div class="decision-node highlight">
+            <div class="node-tag">★ 三大分類落點</div>
+            <div class="node-title">期末評價與損益歸屬</div>
+            <div class="node-desc">
+              • <strong>AC</strong>：按攤銷後成本，不理會公允價值<br>
+              • <strong>FVOCI</strong>：按 FV 衡量，未實現損益進 <strong>OCI</strong><br>
+              • <strong>FVPL</strong>：按 FV 衡量，未實現損益進 <strong>P&L</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙欄主內容區 -->
+      <div class="main-grid">
+        <!-- 左欄：核心衡量標準與公式 -->
+        <div class="modern-card">
+          <div class="card-label">
+            <span>核心衡量與交易成本比較</span>
+            <span class="tag">準則規範</span>
+          </div>
+
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>分類</th>
+                <th>期末衡量</th>
+                <th>未實現利益</th>
+                <th>交易成本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tag-ac">AC (債券)</td>
+                <td>攤銷後成本</td>
+                <td>不認列</td>
+                <td>資本化 (加項)</td>
+              </tr>
+              <tr>
+                <td class="tag-fvoci">FVOCI (債券)</td>
+                <td>公允價值 (FV)</td>
+                <td>其他綜合 (OCI)</td>
+                <td>資本化 (加項)</td>
+              </tr>
+              <tr>
+                <td class="tag-fvpl">FVPL (股/債)</td>
+                <td>公允價值 (FV)</td>
+                <td>當期損益 (P&L)</td>
+                <td><strong>當期費用</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="font-size: 10.5px; font-weight: 700; color: #1c2d42; margin: 4px 0 2px;">
+            AC 有效利率法 (EIR) 攤銷公式：
+          </div>
+          <div class="formula-banner">
+            $$\text{期末 BV} = \text{期初 BV} + \underbrace{(\text{期初 BV} \times \text{EIR})}_{\text{利息收入}} - \underbrace{(\text{面額} \times \text{票面利率})}_{\text{收取利息}}$$
+          </div>
+
+          <div style="font-size: 9.5px; color: #5c5549; line-height: 1.4;">
+            ※ <strong>FVOCI (債券)</strong>：利息收入與攤銷計算與 AC 完全相同，僅於期末按市價補做「評價調整至公允價值（差額進 OCI）」。
+          </div>
+        </div>
+
+        <!-- 右欄：典型會計分錄對照 -->
+        <div class="modern-card">
+          <div class="card-label">
+            <span>期末公允價值上漲 $5,000 分錄對照</span>
+            <span class="tag">分錄實務</span>
+          </div>
+
+          <!-- 分錄 1: AC -->
+          <div class="entry-card">
+            <div class="entry-header">
+              <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#1c2d42;"></span>
+              1. 分類為 AC 時（帳面值依攤銷，不受市價波動影響）：
+            </div>
+            <div style="font-size: 10px; color: #635b50; padding: 4px 6px; font-style: italic;">
+              期末不做公允價值評價分錄（不認列公允價值變動損益）。
+            </div>
+          </div>
+
+          <!-- 分錄 2: FVOCI -->
+          <div class="entry-card">
+            <div class="entry-header">
+              <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#735a3a;"></span>
+              2. 分類為 FVOCI 時（評價利益入 OCI，處分時重分類）：
+            </div>
+            <div class="entry-row entry-dr">
+              <span>借：金融資產評價調整－FVOCI</span>
+              <span class="val-dr">$5,000</span>
+            </div>
+            <div class="entry-row entry-cr">
+              <span>貸：其他綜合損益－未實現利益 (OCI)</span>
+              <span class="val-cr">$5,000</span>
+            </div>
+          </div>
+
+          <!-- 分錄 3: FVPL -->
+          <div class="entry-card">
+            <div class="entry-header">
+              <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#8b1e1e;"></span>
+              3. 分類為 FVPL 時（評價利益直接影響當期淨利）：
+            </div>
+            <div class="entry-row entry-dr">
+              <span>借：金融資產 (FVPL)</span>
+              <span class="val-dr">$5,000</span>
+            </div>
+            <div class="entry-row entry-cr">
+              <span>貸：金融資產評價利益 (P&L)</span>
+              <span class="val-cr">$5,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部補充區域 -->
+    <div>
+      <div class="supplement-container">
+        <div class="supplement-heading">
+          <svg width="13" height="13" fill="none" stroke="#735a3a" viewBox="0 0 24 24" stroke-width="2.5">
+            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          常考大陷阱與準則限制 (Key Pitfalls & Exceptions)
+        </div>
+        <div class="supplement-columns">
+          <div>
+            <strong>• 股票指定 FVOCI 的「No Recycling」大魔王：</strong><br>
+            - 非交易目的之股票投資，原始認列時得「不可撤銷指定為 FVOCI」。<br>
+            - <strong>陷阱</strong>：處分時累計之 OCI <strong>絕對不得轉入當期損益 (P&L)</strong>，只能全數轉入「保留盈餘 (RE)」！持有期唯有「股利收入」得進 P&L。
+          </div>
+          <div>
+            <strong>• 公允價值選擇權 (FVO) 與重分類限制：</strong><br>
+            - <strong>FVO</strong>：為消除或重大減少「會計配比不當」，得於原始取得時不可撤銷指定為 FVPL。<br>
+            - <strong>重分類</strong>：僅限極罕見的「高層變更經營模式」，且<strong>僅適用債務工具</strong>；股票投資終生不得重分類。
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>Intermediate Accounting Visual Knowledge Sheet</span>
+        <span>Standard A4 Portrait 1:1.414 • Single Page Series</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

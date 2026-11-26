@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中級會計學單頁教學圖卡系列 | Intermediate Accounting Visual Cards</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #f7f3ec;
+      color: #1c2d42;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* 頂部 Header */
+    header {
+      background: #fdfbf7;
+      border: 1px solid #dcd7ce;
+      border-top: 4px solid #8b1e1e;
+      border-radius: 8px;
+      padding: 32px 36px;
+      box-shadow: 0 4px 16px rgba(28, 45, 66, 0.06);
+      margin-bottom: 28px;
+    }
+    .header-badge-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .badge-primary { background: #fbf5f5; color: #8b1e1e; border: 1px solid #eecaca; }
+    .badge-sub { background: #f3efe6; color: #735a3a; border: 1px solid #dfd7c8; }
+    .badge-gray { background: #ede8df; color: #4a4339; border: 1px solid #dbd3c5; }
+
+    h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #1c2d42;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 14.5px;
+      color: #554e42;
+      line-height: 1.6;
+    }
+
+    /* 工作流說明管線 */
+    .workflow-card {
+      background: #fdfbf7;
+      border: 1px solid #dcd7ce;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .workflow-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #735a3a;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .wf-step {
+      background: #faf8f4;
+      border: 1px solid #ebe5da;
+      border-radius: 6px;
+      padding: 14px 16px;
+      position: relative;
+    }
+    .wf-step-idx {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #8b1e1e;
+      margin-bottom: 3px;
+    }
+    .wf-step-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1c2d42;
+      margin-bottom: 4px;
+    }
+    .wf-step-desc {
+      font-size: 12px;
+      color: #635b50;
+      line-height: 1.5;
+    }
+
+    /* 圖卡列表 */
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1c2d42;
+      letter-spacing: -0.3px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .card-item {
+      background: #fdfbf7;
+      border: 1px solid #dcd7ce;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(28, 45, 66, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(28, 45, 66, 0.09);
+      border-color: #c9c1b3;
+    }
+    .card-preview-thumb {
+      width: 100%;
+      height: 230px;
+      background-color: #f0ebe1;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid #ebe5da;
+    }
+    .card-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.3s;
+    }
+    .card-item:hover .card-preview-thumb img {
+      transform: scale(1.03);
+    }
+    .card-body {
+      padding: 18px 20px;
+      flex-grow: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #735a3a;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #1c2d42;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: #635b50;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .action-group {
+      padding: 14px 20px;
+      background: #faf8f4;
+      border-top: 1px solid #ebe5da;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .btn-html {
+      background: #fbf5f5;
+      color: #8b1e1e;
+      border: 1px solid #eecaca;
+    }
+    .btn-html:hover { background: #f6e6e6; color: #6d1414; }
+    .btn-png {
+      background: #1c2d42;
+      color: #ffffff;
+      border: 1px solid #1c2d42;
+    }
+    .btn-png:hover { background: #28415f; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #dcd7ce;
+      padding-top: 20px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #7a7265;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: #8b1e1e; text-decoration: none; font-weight: bold; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .workflow-steps { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- 頂部 Header -->
+    <header>
+      <div class="header-badge-row">
+        <span class="badge badge-primary">中級會計學 INTERMEDIATE ACCOUNTING</span>
+        <span class="badge badge-sub">單頁 A4 教學圖卡系列</span>
+        <span class="badge badge-gray">GitHub Pages Ready</span>
+      </div>
+      <h1>中級會計學單頁教學圖卡系列</h1>
+      <p class="subtitle">
+        融合「現代模組化管線排版」與「經典新聞紙財經配色」的結構化學習工具。每單元提供單頁 A4 結構圖卡 (HTML) 與日系手帳生動圖卡 (PNG)，帶來高效率、清晰對齊的視覺學習體驗。
+      </p>
+    </header>
+
+    <!-- 輸出形式說明 -->
+    <section class="workflow-card">
+      <div class="workflow-title">
+        <span>◆ 圖卡輸出形式 (Visual Card Outputs)</span>
+      </div>
+      <div class="workflow-steps">
+        <div class="wf-step">
+          <div class="wf-step-idx">FORMAT 01 • 結構排版</div>
+          <div class="wf-step-name">單頁 A4 直式圖卡 (HTML)</div>
+          <div class="wf-step-desc">固定 A4 直式比例（$1 : 1.414$），純 CSS/SVG/KaTeX 排版，經典新聞紙米底搭配深藏青與典雅酒紅，專注清晰易讀與精準公式分錄。</div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-step-idx">FORMAT 02 • 視覺生動</div>
+          <div class="wf-step-name">日系手帳生動圖卡 (PNG)</div>
+          <div class="wf-step-desc">風格 A 日系淡雅手帳風（Gentle Pastel Stationery），低飽和粉彩色調、手帳紙膠帶、便條紙，搭配可愛 Q 版 Chibi 會計小助手吉祥物。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主題圖卡展示 -->
+    <div class="section-heading">
+      <span>精選中會核心主題圖卡 (Core Accounting Topics)</span>
+      <span style="font-size: 12px; color: #735a3a; font-weight: 600;">共 3 個主題單元</span>
+    </div>
+
+    <div class="cards-grid">
+      
+      <!-- 卡片 1: IFRS 15 -->
+      <div class="card-item">
+        <div class="card-preview-thumb">
+          <img src="png/01_ch18_revenue_five_steps.png" alt="IFRS 15 客戶合約收入：五步驟模型與交易價格分攤" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>IFRS 15 • 第 18 章</span>
+            <span>CARD 01</span>
+          </div>
+          <h2 class="card-title">客戶合約收入：五步驟模型與交易價格分攤</h2>
+          <p class="card-desc">
+            掌握由「風險與報酬移轉」轉向「控制權移轉」之核心思維，解析五步驟邏輯管線、套裝大禮包之相對獨立售價 (SSP) 比例分攤，以及合約資產 vs 應收帳款之本質差異。
+          </p>
+        </div>
+        <div class="action-group">
+          <a href="html/01_ch18_revenue_five_steps.html" class="btn btn-html" target="_blank" title="預覽單頁 A4 HTML">📄 A4 網頁</a>
+          <a href="png/01_ch18_revenue_five_steps.png" class="btn btn-png" target="_blank" title="檢視高畫質 PNG 圖卡">🖼️ 手帳圖卡</a>
+        </div>
+      </div>
+
+      <!-- 卡片 2: IFRS 9 -->
+      <div class="card-item">
+        <div class="card-preview-thumb">
+          <img src="png/02_ch06_financial_assets_classification.png" alt="IFRS 9 金融資產三分類決策樹" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>IFRS 9 • 第 6 章</span>
+            <span>CARD 02</span>
+          </div>
+          <h2 class="card-title">金融資產三分類決策樹：AC、FVOCI、FVPL</h2>
+          <p class="card-desc">
+            債務工具客觀雙重測試（SPPI 測試 ＋ 經營模式評估），拆解三分類衡量標準、交易成本資本化/費用化規則、典型評價分錄，以及股票指定 FVOCI 的「No Recycling」大魔王考點。
+          </p>
+        </div>
+        <div class="action-group">
+          <a href="html/02_ch06_financial_assets_classification.html" class="btn btn-html" target="_blank" title="預覽單頁 A4 HTML">📄 A4 網頁</a>
+          <a href="png/02_ch06_financial_assets_classification.png" class="btn btn-png" target="_blank" title="檢視高畫質 PNG 圖卡">🖼️ 手帳圖卡</a>
+        </div>
+      </div>
+
+      <!-- 卡片 3: IAS 41 -->
+      <div class="card-item">
+        <div class="card-preview-thumb">
+          <img src="png/03_ch10_biological_assets_ias41.png" alt="IAS 41 生物資產與農產品" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>IAS 41 • 第 10 章</span>
+            <span>CARD 03</span>
+          </div>
+          <h2 class="card-title">生物資產與農產品：生長、收穫與衡量</h2>
+          <p class="card-desc">
+            揚棄折舊的「生物轉化」核心，動態公允價值減出售成本 (FV - CTS) 衡量直入 P&L，解析生長至採收轉存貨的三階段生命週期，以及生產性植物（果樹 IAS 16 vs 未採收果實 IAS 41）關鍵例外。
+          </p>
+        </div>
+        <div class="action-group">
+          <a href="html/03_ch10_biological_assets_ias41.html" class="btn btn-html" target="_blank" title="預覽單頁 A4 HTML">📄 A4 網頁</a>
+          <a href="png/03_ch10_biological_assets_ias41.png" class="btn btn-png" target="_blank" title="檢視高畫質 PNG 圖卡">🖼️ 手帳圖卡</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 頁尾 -->
+    <footer>
+      <div>
+        <strong>Intermediate Accounting Visual Cards</strong> • 中級會計學單頁教學圖卡系列
+      </div>
+      <div>
+        規範遵守：<a href="AGENTS.md">AGENTS.md</a> • 遵循專屬 Skills 體系
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

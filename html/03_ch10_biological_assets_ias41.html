@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>03_ch10_biological_assets_ias41 - IAS 41 生物資產與農產品</title>
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #dcd7ce;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Songti TC", "Noto Serif TC", serif;
+      color: #1c2d42;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .a4-page {
+      width: 794px;
+      height: 1123px;
+      background: #fdfbf7; /* 溫潤新聞紙暖米色 */
+      padding: 38px 42px;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(28, 45, 66, 0.12);
+      border: 1px solid #dcd7ce;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* 頂部徽章列 */
+    .top-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .badge-primary {
+      background: #fbf5f5;
+      color: #8b1e1e; /* 典雅酒紅 */
+      border: 1px solid #eecaca;
+    }
+    .badge-sub {
+      background: #f3efe6;
+      color: #735a3a; /* 典雅暖古銅金 */
+      border: 1px solid #dfd7c8;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1c2d42;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+      margin-bottom: 11px;
+    }
+
+    /* 核心觀念橫幅 */
+    .concept-card {
+      background: #f7f3ec;
+      border: 1px solid #e8e2d5;
+      border-left: 4px solid #8b1e1e;
+      border-radius: 6px;
+      padding: 9px 13px;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #2c3a4a;
+      line-height: 1.5;
+    }
+    .concept-card strong { color: #8b1e1e; }
+
+    /* 三階段生命週期流程管線 (Pipeline Flow) */
+    .pipeline-wrapper {
+      margin-bottom: 13px;
+    }
+    .pipeline-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #735a3a;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .lifecycle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 7px;
+    }
+    .stage-pill {
+      background: #ffffff;
+      border: 1px solid #e2ddd3;
+      border-radius: 6px;
+      padding: 7px 8px;
+    }
+    .stage-pill.highlight {
+      border: 1.5px solid #8b1e1e;
+      background: #fcf6f6;
+    }
+    .stage-tag {
+      font-size: 9px;
+      font-weight: 700;
+      color: #887e70;
+      margin-bottom: 2px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .stage-pill.highlight .stage-tag { color: #8b1e1e; }
+    .stage-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1c2d42;
+      margin-bottom: 2px;
+    }
+    .stage-desc {
+      font-size: 9.5px;
+      color: #635b50;
+      line-height: 1.3;
+    }
+
+    /* 雙欄主內容區 */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 13px;
+      margin-bottom: 12px;
+    }
+    .modern-card {
+      background: #ffffff;
+      border: 1px solid #e2ddd3;
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1c2d42;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card-label .tag {
+      font-size: 9.5px;
+      padding: 2px 6px;
+      background: #f5f0e6;
+      color: #735a3a;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .formula-banner {
+      background: #faf8f4;
+      border: 1px solid #ebe5da;
+      border-radius: 6px;
+      padding: 6px 4px;
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+    }
+
+    /* 對比項目盒 */
+    .nature-box {
+      background: #faf8f4;
+      border: 1px solid #ebe5da;
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+      line-height: 1.5;
+    }
+
+    /* 分錄卡片 */
+    .entry-card {
+      background: #faf8f4;
+      border: 1px solid #ebe5da;
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+    }
+    .entry-header {
+      font-size: 10px;
+      font-weight: 700;
+      color: #1c2d42;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .entry-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5px 0;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    }
+    .entry-cr { padding-left: 18px; color: #555047; }
+    .entry-dr { font-weight: 700; color: #1c2d42; }
+    .val-dr { font-weight: 700; color: #8b1e1e; }
+    .val-cr { font-weight: 600; color: #1c2d42; }
+
+    /* 底部補充區域 */
+    .supplement-container {
+      background: #f5f0e7;
+      border: 1px solid #ded6c7;
+      border-top: 2.5px solid #735a3a;
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .supplement-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #735a3a;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .supplement-columns {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 13px;
+      font-size: 10px;
+      line-height: 1.5;
+      color: #3b352d;
+    }
+    .supplement-columns strong { color: #8b1e1e; }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 9.5px;
+      color: #8c8273;
+      border-top: 1px solid #e8e2d5;
+      padding-top: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="a4-page">
+    <div>
+      <!-- Meta & Badge -->
+      <div class="top-badge-row">
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-primary">IAS 41 農業</span>
+          <span class="badge badge-sub">中級會計學 第 10 章</span>
+        </div>
+        <span class="badge badge-sub">CARD 03</span>
+      </div>
+
+      <h1 class="header-title">生物資產與農產品：生長、收穫與衡量 (IAS 41)</h1>
+
+      <!-- 核心觀念橫幅 -->
+      <div class="concept-card">
+        <svg width="18" height="18" fill="none" stroke="#8b1e1e" viewBox="0 0 24 24" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4M12 8h.01"></path>
+        </svg>
+        <div>
+          <strong>【生物轉化核心】</strong> 活的動植物因生命力而經歷生長、繁衍與產出，揚棄傳統折舊，全面以<strong>「公允價值減出售成本 (FV - CTS)」</strong>衡量，價值變動全數計入<strong>當期損益 (P&L)</strong>！
+        </div>
+      </div>
+
+      <!-- 三階段生命週期流程管線 (Pipeline Flow) -->
+      <div class="pipeline-wrapper">
+        <div class="pipeline-title">
+          <span>農業生命週期三階段轉換架構 (3-Stage Lifecycle Pipeline)</span>
+          <span style="font-size: 9.5px; color:#887e70; text-transform:none;">準則跨界：IAS 41 $\rightarrow$ IAS 2</span>
+        </div>
+        <div class="lifecycle-grid">
+          <!-- 階段 1 -->
+          <div class="stage-pill">
+            <div class="stage-tag">STAGE 01 • 生長階段</div>
+            <div class="stage-name">生物資產 (IAS 41)</div>
+            <div class="stage-desc">
+              活的動植物（乳牛、生長中稻麥）。<br>
+              期末依 $\text{FV} - \text{CTS}$ 評價，差額全入 <strong>當期損益 (P&L)</strong>。
+            </div>
+          </div>
+          <!-- 階段 2 -->
+          <div class="stage-pill highlight">
+            <div class="stage-tag">STAGE 02 ★ 採收分水嶺</div>
+            <div class="stage-name">農產品採收瞬間</div>
+            <div class="stage-desc">
+              採收脫離母體（牛奶、羊毛、蘋果）。<br>
+              以採收點 $\text{FV} - \text{CTS}$ 認列利益，並做為<strong>存貨原始成本</strong>，結束 IAS 41！
+            </div>
+          </div>
+          <!-- 階段 3 -->
+          <div class="stage-pill">
+            <div class="stage-tag">STAGE 03 • 加工銷售</div>
+            <div class="stage-name">存貨管理 (IAS 2)</div>
+            <div class="stage-desc">
+              裝瓶牛奶、乳酪、果醬等產品。<br>
+              全面回歸 IAS 2，依「成本與淨變現價值 (LCNRV)」孰低衡量。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙欄主內容區 -->
+      <div class="main-grid">
+        <!-- 左欄：核心衡量原則與公式 -->
+        <div class="modern-card">
+          <div class="card-label">
+            <span>核心衡量原則：FV - CTS</span>
+            <span class="tag">衡量標準</span>
+          </div>
+
+          <div class="formula-banner">
+            $$\text{帳面價值} = \text{公允價值 (Fair Value)} - \text{出售成本 (Costs to Sell)}$$
+          </div>
+
+          <div class="nature-box">
+            <strong>• 損益歸屬機制（直入 P&L）：</strong><br>
+            不論是因「生物轉化」（小牛長大、增重、生小牛）或「市場價格波動」所導致之公允價值變動，<strong>全數計入當期損益</strong>。
+          </div>
+
+          <div class="nature-box">
+            <strong>• 兩大定義釐清：</strong><br>
+            - <strong>生物資產 (Biological Asset)</strong>：活的動物或植物。<br>
+            - <strong>農產品 (Agricultural Produce)</strong>：收穫時點脫離母體之產物，收穫後轉屬存貨 (IAS 2)。
+          </div>
+        </div>
+
+        <!-- 右欄：典型會計分錄示範 -->
+        <div class="modern-card">
+          <div class="card-label">
+            <span>典型會計處理與分錄示範</span>
+            <span class="tag">分錄實務</span>
+          </div>
+
+          <!-- 分錄 1: 生長增值 -->
+          <div class="entry-card">
+            <div class="entry-header">
+              <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#8b1e1e;"></span>
+              1. 期末乳牛生長增重與市價上漲 ($30,000)：
+            </div>
+            <div class="entry-row entry-dr">
+              <span>借：生物資產－乳牛 (Bio. Asset)</span>
+              <span class="val-dr">$30,000</span>
+            </div>
+            <div class="entry-row entry-cr">
+              <span>貸：生物資產評價利益 (P&L)</span>
+              <span class="val-cr">$30,000</span>
+            </div>
+          </div>
+
+          <!-- 分錄 2: 採收牛奶 -->
+          <div class="entry-card">
+            <div class="entry-header">
+              <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#735a3a;"></span>
+              2. 採收擠出牛奶，採收點 FV - CTS 為 $12,000：
+            </div>
+            <div class="entry-row entry-dr">
+              <span>借：農產品－牛奶 (Agri. Produce 轉存貨)</span>
+              <span class="val-dr">$12,000</span>
+            </div>
+            <div class="entry-row entry-cr">
+              <span>貸：農業生產利益 (P&L - 採收利益)</span>
+              <span class="val-cr">$12,000</span>
+            </div>
+            <div style="font-size: 9px; color: #887e70; margin-top: 2px; text-align: right;">
+              (此 $12,000 隨即成為進入 IAS 2 存貨之取得成本)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部補充區域 -->
+    <div>
+      <div class="supplement-container">
+        <div class="supplement-heading">
+          <svg width="13" height="13" fill="none" stroke="#735a3a" viewBox="0 0 24 24" stroke-width="2.5">
+            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          常考大魔王例外與準則交界 (Key Pitfalls & Exceptions)
+        </div>
+        <div class="supplement-columns">
+          <div>
+            <strong>• 生產性植物 (Bearer Plants) 大魔王例外：</strong><br>
+            - 專供產出農產品、預期產出一期以上之植物（如：蘋果樹、茶樹、橡膠樹）。<br>
+            - <strong>準則排除</strong>：視為生財設備，<strong>改依 IAS 16 不動產廠房及設備提列折舊</strong>！<br>
+            - <strong>考試陷阱</strong>：果樹本體適用 IAS 16 折舊；但<strong>樹上結出的「未採收蘋果」依舊是 IAS 41 的生物資產</strong>！
+          </div>
+          <div>
+            <strong>• 生產性動物與公允價值衡量例外：</strong><br>
+            - <strong>動物一律適用 IAS 41</strong>：即便專門擠奶的乳牛或剪毛的綿羊，也絕對不得改用 IAS 16。<br>
+            - <strong>成本衡量極少數例外</strong>：僅限原始認列時無法取得市場報價，才允許暫按成本減折舊與減損衡量，取得市價後須立即回歸 $\text{FV} - \text{CTS}$。
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>Intermediate Accounting Visual Knowledge Sheet</span>
+        <span>Standard A4 Portrait 1:1.414 • Single Page Series</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
